@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, My Santa Claus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-espresso: #120b09;
+      --bg-mocha: #1f100e;
+      --bg-night: #0e0706;
+      --card-burgundy: rgba(42, 14, 16, 0.84);
+      --gold-light: #f6dc9b;
+      --gold-main: #d4af37;
+      --gold-deep: #b08525;
+      --crimson: #7f1d1d;
+      --cream: #fdf6ec;
+      --cream-soft: rgba(253, 246, 236, 0.84);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 82% 76%, rgba(168, 74, 42, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 0%, #2a1210 0%, var(--bg-mocha) 42%, var(--bg-espresso) 75%, var(--bg-night) 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Draped Golden Fairy Lights */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .fairy-lights::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: -2%;
+      right: -2%;
+      height: 12px;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 50%;
+    }
+
+    .bulb {
+      position: relative;
+      width: 7px;
+      height: 9px;
+      margin-top: 14px;
+      border-radius: 50% 50% 60% 60%;
+      background: var(--gold-light);
+      box-shadow:
+        0 0 8px 2px rgba(246, 220, 155, 0.85),
+        0 0 18px 5px rgba(212, 175, 55, 0.4);
+      animation: twinkleBulb 2.4s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 1.5px;
+      width: 4px;
+      height: 3px;
+      background: #4b3818;
+      border-radius: 1px;
+    }
+
+    .bulb:nth-child(2n) {
+      animation-delay: 0.7s;
+      animation-duration: 2.9s;
+      margin-top: 18px;
+    }
+
+    .bulb:nth-child(3n) {
+      animation-delay: 1.4s;
+      animation-duration: 2.1s;
+      margin-top: 16px;
+    }
+
+    .bulb:nth-child(4n) {
+      animation-delay: 0.3s;
+      animation-duration: 3.3s;
+      margin-top: 12px;
+    }
+
+    @keyframes twinkleBulb {
+      0% {
+        opacity: 0.35;
+        transform: scale(0.86);
+        box-shadow:
+          0 0 4px 1px rgba(246, 220, 155, 0.4),
+          0 0 8px 2px rgba(212, 175, 55, 0.2);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.12);
+        box-shadow:
+          0 0 10px 3px rgba(246, 220, 155, 0.95),
+          0 0 22px 6px rgba(212, 175, 55, 0.5);
+      }
+    }
+
+    /* Subtle Fixed Background Decorations */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      background: rgba(246, 220, 155, 0.08);
+    }
+
+    .bokeh-1 { width: 180px; height: 180px; top: 12%; left: 6%; }
+    .bokeh-2 { width: 220px; height: 220px; bottom: 10%; right: 6%; background: rgba(212, 175, 55, 0.07); }
+    .bokeh-3 { width: 140px; height: 140px; top: 48%; right: 16%; background: rgba(180, 92, 52, 0.09); }
+
+    .decor-tree {
+      position: absolute;
+      bottom: -4px;
+      color: #163022;
+      opacity: 0.42;
+    }
+
+    .decor-reindeer {
+      position: absolute;
+      color: rgba(246, 220, 155, 0.22);
+    }
+
+    .decor-twinkle {
+      position: absolute;
+      color: rgba(246, 220, 155, 0.38);
+      animation: softGlow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes softGlow {
+      0% { opacity: 0.14; transform: scale(0.88); }
+      100% { opacity: 0.48; transform: scale(1.08); }
+    }
+
+    /* Centered Layout Wrapper */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 20px 32px;
+    }
+
+    /* Shared Glass Card */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(58, 18, 20, 0.86) 0%, rgba(28, 12, 12, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 36px rgba(212, 175, 55, 0.08),
+        inset 0 1px 0 rgba(246, 220, 155, 0.22);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: revealCard 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes revealCard {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Screen 1 Styling */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      margin: 0 0 12px;
+      background: linear-gradient(90deg, #fff8eb 0%, var(--gold-light) 55%, var(--gold-main) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-title {
+      font-size: 31px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--cream-soft);
+      margin: 0 auto 20px;
+      max-width: 300px;
+    }
+
+    .gift-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      margin: 6px auto 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .gift-emoji {
+      font-size: 74px;
+      line-height: 1;
+      display: inline-block;
+      filter: drop-shadow(0 10px 22px rgba(212, 175, 55, 0.32));
+      animation: bounceGift 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    .svg-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 22px;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #8b1e24 0%, #b08525 58%, #e5c36c 100%);
+      color: #fff9f0;
+      border: 1px solid rgba(246, 220, 155, 0.45);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(212, 175, 55, 0.25);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 22px rgba(246, 220, 155, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-light);
+    }
+
+    /* Screen 2 Photo Frame */
+    .photo-arch {
+      width: 260px;
+      height: 380px;
+      margin: 0 auto 18px;
+      padding: 5px;
+      border-radius: 130px 130px 18px 18px;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold-main), #6e4e1c);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.18);
+    }
+
+    .photo-arch-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 125px 125px 14px 14px;
+      overflow: hidden;
+      background: #2b0f12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-arch-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #2b0f12;
+      display: block;
+    }
+
+    .photo-fallback {
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--gold-light);
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .letter-title {
+      font-size: 25px;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .letter-body {
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--cream);
+    }
+
+    .letter-body p {
+      margin: 0 0 12px;
+    }
+
+    .gold-highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .signoff {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .love-msg {
+      margin-top: 12px;
+      min-height: 18px;
+      font-size: 12.5px;
+      color: var(--gold-light);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Burst Particles */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstFly 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Draped Blinking Warm Golden Fairy Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+  </div>
+
+  <!-- Subtle Background Decorations -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+
+    <!-- Evergreen Pine Trees along bottom edges -->
+    <svg class="decor-tree" style="left: 2%; width: 72px;" viewBox="0 0 64 80" fill="currentColor">
+      <path d="M32 4L14 30h9L10 52h11L8 70h21v8h6v-8h21L43 52h11L41 30h9L32 4z" />
+    </svg>
+    <svg class="decor-tree" style="left: 9%; width: 48px; opacity: 0.3;" viewBox="0 0 64 80" fill="currentColor">
+      <path d="M32 4L14 30h9L10 52h11L8 70h21v8h6v-8h21L43 52h11L41 30h9L32 4z" />
+    </svg>
+    <svg class="decor-tree" style="right: 2%; width: 78px;" viewBox="0 0 64 80" fill="currentColor">
+      <path d="M32 4L14 30h9L10 52h11L8 70h21v8h6v-8h21L43 52h11L41 30h9L32 4z" />
+    </svg>
+    <svg class="decor-tree" style="right: 10%; width: 52px; opacity: 0.28;" viewBox="0 0 64 80" fill="currentColor">
+      <path d="M32 4L14 30h9L10 52h11L8 70h21v8h6v-8h21L43 52h11L41 30h9L32 4z" />
+    </svg>
+
+    <!-- Tiny Muted Gold/Ivory Reindeer Silhouettes -->
+    <svg class="decor-reindeer" style="bottom: 18px; left: 16%; width: 42px;" viewBox="0 0 64 48" fill="currentColor">
+      <path d="M46.5 14.5c1.8-2.2 2.9-5.2 2.2-8.2-.2-.8-1.4-.5-1.2.3.5 2-.1 4.1-1.3 5.7-.3-1.4-.9-2.8-1.8-3.9-.5-.6-1.5.1-.9.8.9 1.1 1.4 2.5 1.4 3.9l-.3.4c-.7-.3-1.5-.4-2.3-.2-.8.2-1.5.6-2 1.2l-2.6 2.8c-1.8 1.9-4.3 2.9-6.9 2.9h-6.6c-2.5 0-4.9.8-6.9 2.3l-4.2 3.2-3.7-2.2c-.7-.4-1.6.1-1.5.9l.5 3.6-2.9 1.8c-.7.4-.4 1.5.4 1.5h1.8l1.6 3.5c.3.7 1.3.7 1.6 0l1.1-2.6 3.3 1.5c.8.4 1.7-.4 1.4-1.2l-.9-2.5 3.4-2.2c1.4-.9 3-1.4 4.7-1.4h3.5l-1.9 4.5-3.4 2.7c-.6.5-.2 1.5.6 1.5h1.4l-1.2 4.1c-.2.8.8 1.4 1.4.8l3.7-3.8c.4-.4.7-1 .7-1.6l.2-3.2 4.4-1.6 3.6 3.9 2.5 4.2c.4.7 1.5.4 1.5-.4l-.2-4.7 2.8 1.9c.7.5 1.6-.2 1.3-1l-2.1-5.2c1.9-2.1 2.9-4.9 2.7-7.7l1.8-1.8c1.1-1.1 1.1-2.8.1-3.9l-.7-.8z" />
+    </svg>
+    <svg class="decor-reindeer" style="bottom: 24px; right: 17%; width: 38px; transform: scaleX(-1);" viewBox="0 0 64 48" fill="currentColor">
+      <path d="M46.5 14.5c1.8-2.2 2.9-5.2 2.2-8.2-.2-.8-1.4-.5-1.2.3.5 2-.1 4.1-1.3 5.7-.3-1.4-.9-2.8-1.8-3.9-.5-.6-1.5.1-.9.8.9 1.1 1.4 2.5 1.4 3.9l-.3.4c-.7-.3-1.5-.4-2.3-.2-.8.2-1.5.6-2 1.2l-2.6 2.8c-1.8 1.9-4.3 2.9-6.9 2.9h-6.6c-2.5 0-4.9.8-6.9 2.3l-4.2 3.2-3.7-2.2c-.7-.4-1.6.1-1.5.9l.5 3.6-2.9 1.8c-.7.4-.4 1.5.4 1.5h1.8l1.6 3.5c.3.7 1.3.7 1.6 0l1.1-2.6 3.3 1.5c.8.4 1.7-.4 1.4-1.2l-.9-2.5 3.4-2.2c1.4-.9 3-1.4 4.7-1.4h3.5l-1.9 4.5-3.4 2.7c-.6.5-.2 1.5.6 1.5h1.4l-1.2 4.1c-.2.8.8 1.4 1.4.8l3.7-3.8c.4-.4.7-1 .7-1.6l.2-3.2 4.4-1.6 3.6 3.9 2.5 4.2c.4.7 1.5.4 1.5-.4l-.2-4.7 2.8 1.9c.7.5 1.6-.2 1.3-1l-2.1-5.2c1.9-2.1 2.9-4.9 2.7-7.7l1.8-1.8c1.1-1.1 1.1-2.8.1-3.9l-.7-.8z" />
+    </svg>
+
+    <!-- Delicate Twinkling Gold Stars & Snowflakes -->
+    <svg class="decor-twinkle" style="top: 18%; left: 10%; width: 16px;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+    </svg>
+    <svg class="decor-twinkle" style="top: 26%; right: 11%; width: 14px; animation-delay: 1.1s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+    </svg>
+    <svg class="decor-twinkle" style="top: 56%; left: 7%; width: 14px; animation-delay: 0.6s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+    </svg>
+    <svg class="decor-twinkle" style="top: 62%; right: 8%; width: 16px; animation-delay: 1.7s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+    </svg>
+  </div>
+
+  <!-- Centered Main Content -->
+  <main class="page-wrapper">
+    <!-- Screen 1: Cover Card -->
+    <section id="coverCard" class="card fade-in">
+      <div class="badge">DECEMBER 25 • SPECIAL DELIVERY</div>
+
+      <h1 class="heading-serif cover-title">For Shuvanesh 🎅</h1>
+
+      <p class="subtitle">
+        Before Christmas ends tonight, there's one little note waiting for you.
+      </p>
+
+      <button type="button" class="gift-btn" onclick="openGift(event)" aria-label="Unwrap gift">
+        <span class="gift-emoji">🎁</span>
+      </button>
+
+      <div class="svg-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg width="14" height="16" viewBox="0 0 24 28" fill="currentColor">
+          <path d="M12 1L5 11h3.5L3 19h5.5L4 25h6.5v2.5h3V25H20l-4.5-6H21l-5.5-8H19L12 1z" />
+        </svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+        </svg>
+        <svg width="14" height="16" viewBox="0 0 24 28" fill="currentColor">
+          <path d="M12 1L5 11h3.5L3 19h5.5L4 25h6.5v2.5h3V25H20l-4.5-6H21l-5.5-8H19L12 1z" />
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="openGift(event)">
+        Unwrap My Wish
+      </button>
+    </section>
+
+    <!-- Screen 2: Revealed Letter Card -->
+    <section id="letterCard" class="card hidden">
+      <div class="photo-arch">
+        <div class="photo-arch-inner" id="photoContainer">
+          <img
+            src="./sh.jpg"
+            alt="Hegasini and Shuvanesh"
+            onerror="showPhotoFallback()"
+          />
+        </div>
+      </div>
+
+      <h2 class="heading-serif letter-title">Merry Christmas, My Santa Claus 🎅</h2>
+
+      <div class="letter-body">
+        <p>Heyyy My Santa Claus,</p>
+        <p>Wish you a very, very <span class="gold-highlight">Merry Christmas!</span></p>
+        <p>I know the day is about to end, yet that’s no excuse for me not to wish you one more time.</p>
+        <p>Thank you for everything you’ve done for me—especially all the things you quietly take care of behind my back just to see me happy—and for all the gifts you’ve given.</p>
+        <p>No matter how many real Santa Clauses I get to see in this world, you’ll always be my <span class="gold-highlight">top #1 Santa Claus</span>.</p>
+      </div>
+
+      <div class="signoff">Love You, Santa ❤️</div>
+
+      <div class="actions">
+        <button type="button" id="sendLoveBtn" class="btn-primary" onclick="sendLove(event)">
+          Send Love
+        </button>
+        <button type="button" class="btn-secondary" onclick="rewrapGift()">
+          Close &amp; Re-wrap
+        </button>
+      </div>
+
+      <div id="loveMsg" class="love-msg"></div>
+    </section>
+  </main>
+
+  <script>
+    const coverCard = document.getElementById('coverCard');
+    const letterCard = document.getElementById('letterCard');
+    const loveMsg = document.getElementById('loveMsg');
+    const burstSymbols = ['❤️', '⭐', '❄️', '✨', '💛'];
+    let loveCount = 0;
+
+    function showPhotoFallback() {
+      const container = document.getElementById('photoContainer');
+      container.innerHTML =
+        '<div class="photo-fallback">Merry Christmas, My Santa Claus<br/><span style="font-size:22px; display:inline-block; margin-top:8px;">❤️</span><br/><span style="font-size:11px; opacity:0.75; font-family:Plus Jakarta Sans, sans-serif;">(Place sh.jpg beside index.html)</span></div>';
+    }
+
+    function launchBurst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+        el.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 55 + Math.random() * 140;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 35;
+        const rot = (Math.random() - 0.5) * 320;
+
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', dx + 'px');
+        el.style.setProperty('--dy', dy + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.fontSize = (Math.random() * 8 + 14) + 'px';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    function openGift(event) {
+      const x = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      const y = event && event.clientY ? event.clientY : window.innerHeight / 2;
+      launchBurst(x, y, 24);
+
+      coverCard.classList.add('hidden');
+      coverCard.classList.remove('fade-in');
+
+      letterCard.classList.remove('hidden');
+      letterCard.classList.add('fade-in');
+    }
+
+    function sendLove(event) {
+      loveCount += 1;
+      const btn = document.getElementById('sendLoveBtn');
+      const rect = btn.getBoundingClientRect();
+      const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+      const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+      launchBurst(x, y, 28);
+
+      loveMsg.textContent =
+        loveCount === 1
+          ? 'Christmas love sent to Santa! ❤️✨'
+          : 'Christmas love sent ' + loveCount + ' times! ✨';
+      loveMsg.style.opacity = '1';
+    }
+
+    function rewrapGift() {
+      letterCard.classList.add('hidden');
+      letterCard.classList.remove('fade-in');
+      loveMsg.style.opacity = '0';
+
+      coverCard.classList.remove('hidden');
+      coverCard.classList.add('fade-in');
+    }
+  </script>
+</body>
+</html>
